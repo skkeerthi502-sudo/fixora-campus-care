@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_macros.html" import complaint_table with context %}
+{% block title %}My complaints – Fixora{% endblock %}
+{% block content %}
+<div class="page-head reveal">
+  <div><h1>My complaints</h1><p>Everything you've reported, newest first.</p></div>
+  <a href="{{ url_for('submit_complaint') }}" class="btn btn-fixora"><i class="bi bi-plus-lg me-1"></i>Submit complaint</a>
+</div>
+<div class="filter-pills reveal">
+  <a class="{{ 'active' if not active }}" href="{{ url_for('my_complaints') }}">All</a>
+  {% for s in STATUSES %}<a class="{{ 'active' if active == s }}" href="{{ url_for('my_complaints', status=s) }}">{{ s }}</a>{% endfor %}
+</div>
+<div class="f-card reveal">{{ complaint_table(complaints, 'student_complaint_details') }}</div>
+{% endblock %}

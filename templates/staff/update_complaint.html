@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Update complaint #{{ c.id }} – Fixora{% endblock %}
+{% block content %}
+<a href="{{ url_for('staff_complaints') }}" class="back-link"><i class="bi bi-arrow-left"></i> Assigned complaints</a>
+<div class="row g-4">
+  <div class="col-lg-8">{% include "_complaint_info.html" %}</div>
+  <div class="col-lg-4">
+    <div class="f-card mb-4 reveal">
+      <h3 class="card-h">Reported by</h3>
+      <p class="mb-1 fw-bold">{{ c.student_name }}</p>
+      <p class="mb-0 small text-muted">{{ c.roll_no }} · {{ c.department }}</p>
+    </div>
+    {% if c.status in ('Assigned', 'In Progress') %}
+    <form method="post" class="f-card reveal position-sticky" style="top:1.5rem;">
+      <h3 class="card-h">Update work status</h3>
+      <div class="mb-3">
+        <label class="form-label" for="status">Status</label>
+        <select class="form-select" id="status" name="status">
+          <option value="In Progress" {{ 'selected' if c.status == 'In Progress' }}>In Progress</option>
+          <option value="Resolved">Resolved (mark as completed)</option>
+        </select>
+      </div>
+      <div class="mb-4">
+        <label class="form-label" for="remarks">Resolution remarks</label>
+        <textarea class="form-control" id="remarks" name="remarks" rows="4" placeholder="What was done? Required when marking as resolved."></textarea>
+      </div>
+      <button class="btn btn-fixora w-100" type="submit">Save update</button>
+    </form>
+    {% else %}
+    <div class="f-card reveal"><div class="empty-state mb-0"><i class="bi bi-check2-circle"></i><p class="mb-0">This complaint is closed. No further updates are needed.</p></div></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

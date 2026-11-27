@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Complaint #{{ c.id }} – Fixora{% endblock %}
+{% block content %}
+<a href="{{ url_for('my_complaints') }}" class="back-link"><i class="bi bi-arrow-left"></i> My complaints</a>
+{% include "_complaint_info.html" %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import complaint_table with context %}
+{% block title %}Staff dashboard – Fixora{% endblock %}
+{% block content %}
+<div class="page-head reveal"><div><h1>Hi {{ session.user_name.split()[0] }}, here's your work</h1><p>Jobs the admin has assigned to you.</p></div>
+  <a href="{{ url_for('staff_complaints') }}" class="btn btn-fixora">All assigned complaints</a></div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3 reveal"><div class="stat-card"><span class="stat-ico azure"><i class="bi bi-clipboard-check"></i></span><div><div class="stat-n" data-count="{{ stats.total }}">0</div><div class="stat-l">Total assigned</div></div></div></div>
+  <div class="col-6 col-xl-3 reveal"><div class="stat-card"><span class="stat-ico violet"><i class="bi bi-flag"></i></span><div><div class="stat-n" data-count="{{ stats.to_start }}">0</div><div class="stat-l">Not started</div></div></div></div>
+  <div class="col-6 col-xl-3 reveal"><div class="stat-card"><span class="stat-ico sun"><i class="bi bi-wrench-adjustable"></i></span><div><div class="stat-n" data-count="{{ stats.in_progress }}">0</div><div class="stat-l">In progress</div></div></div></div>
+  <div class="col-6 col-xl-3 reveal"><div class="stat-card"><span class="stat-ico mint"><i class="bi bi-check2-circle"></i></span><div><div class="stat-n" data-count="{{ stats.completed }}">0</div><div class="stat-l">Completed</div></div></div></div>
+</div>
+<div class="f-card reveal">
+  <h2 class="card-h">Needs your attention</h2>
+  {{ complaint_table(todo, 'staff_update', show_student=True) }}
+</div>
+{% endblock %}

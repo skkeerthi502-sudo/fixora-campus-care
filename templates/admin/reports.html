@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Reports – Fixora{% endblock %}
+{% block content %}
+<div class="page-head reveal"><div><h1>Reports</h1><p>Resolved and pending work at a glance.</p></div></div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3 reveal"><div class="stat-card"><span class="stat-ico azure"><i class="bi bi-inboxes"></i></span><div><div class="stat-n" data-count="{{ summary.total }}">0</div><div class="stat-l">Total complaints</div></div></div></div>
+  <div class="col-6 col-xl-3 reveal"><div class="stat-card"><span class="stat-ico sun"><i class="bi bi-hourglass-split"></i></span><div><div class="stat-n" data-count="{{ summary.pending }}">0</div><div class="stat-l">Pending</div></div></div></div>
+  <div class="col-6 col-xl-3 reveal"><div class="stat-card"><span class="stat-ico mint"><i class="bi bi-check2-circle"></i></span><div><div class="stat-n" data-count="{{ summary.resolved }}">0</div><div class="stat-l">Resolved</div></div></div></div>
+  <div class="col-6 col-xl-3 reveal"><div class="stat-card"><span class="stat-ico violet"><i class="bi bi-speedometer2"></i></span><div><div class="stat-n"><span data-count="{{ summary.rate }}">0</span>%</div><div class="stat-l">Resolution rate</div></div></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6 reveal"><div class="f-card h-100">
+    <h2 class="card-h">Complaints by category</h2>
+    {% for r in by_category %}
+      <div class="bar-row"><span><i class="bi {{ CATEGORY_ICONS.get(r.category,'bi-tools') }}"></i> {{ r.category.replace(' Issues','') }}</span>
+        <div class="bar"><i class="st-assigned" style="--w: {{ (r.n * 100 / summary.total)|round }}%"></i></div><strong>{{ r.n }}</strong></div>
+    {% else %}<div class="empty-state"><i class="bi bi-bar-chart"></i><p class="mb-0">No data yet.</p></div>{% endfor %}
+  </div></div>
+  <div class="col-lg-6 reveal"><div class="f-card h-100">
+    <h2 class="card-h">By status</h2>
+    {% for s in STATUSES %}{% set n = by_status.get(s, 0) %}
+      <div class="bar-row"><span>{{ s }}</span><div class="bar"><i class="st-{{ s|slug }}" style="--w: {{ (n * 100 / summary.total)|round if summary.total else 0 }}%"></i></div><strong>{{ n }}</strong></div>
+    {% endfor %}
+    <hr>
+    <p class="mb-0 text-muted"><i class="bi bi-stopwatch"></i> Average time to resolve:
+      <strong class="text-ink">{% if summary.avg_hours is not none %}{{ summary.avg_hours }} hours{% else %}not enough data{% endif %}</strong></p>
+  </div></div>
+  <div class="col-12 reveal"><div class="f-card">
+    <h2 class="card-h">Staff workload</h2>
+    {% if workload %}
+    <div class="table-responsive"><table class="table f-table align-middle mb-0">
+      <thead><tr><th>Staff</th><th>Specialization</th><th>Assigned (all time)</th><th>Resolved</th></tr></thead>
+      <tbody>{% for w in workload %}<tr><td><strong>{{ w.name }}</strong></td><td>{{ w.specialization }}</td><td>{{ w.total }}</td><td>{{ w.resolved }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}<div class="empty-state"><i class="bi bi-person-gear"></i><p class="mb-0">Add maintenance staff to see their workload.</p></div>{% endif %}
+  </div></div>
+</div>
+{% endblock %}

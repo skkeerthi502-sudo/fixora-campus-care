@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1>Report it. Track it.<br>Watch it get fixed.</h1>
+      <p class="lead">Broken fan, flickering light, dead lab PC? Tell your campus team in under a minute, add a photo, and follow every step until it's done.</p>
+      <div class="d-flex flex-wrap gap-3 mb-4">
+        {% if session.role %}
+          <a class="btn btn-fixora btn-lg" href="{{ url_for(('student_dashboard' if session.role == 'student' else 'admin_dashboard' if session.role == 'admin' else 'staff_dashboard')) }}">Open my dashboard</a>
+        {% else %}
+          <a class="btn btn-fixora btn-lg" href="{{ url_for('register') }}">Report an issue</a>
+          <a class="btn btn-ghost btn-lg" href="{{ url_for('login') }}">Log in</a>
+        {% endif %}
+      </div>
+      <ul class="hero-points">
+        <li><i class="bi bi-check-circle-fill"></i> Photo upload with every complaint</li>
+        <li><i class="bi bi-check-circle-fill"></i> Live status from review to resolved</li>
+        <li><i class="bi bi-check-circle-fill"></i> Full history of every update</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <span class="float-chip c1"><i class="bi bi-lightbulb"></i></span>
+      <span class="float-chip c2"><i class="bi bi-wifi"></i></span>
+      <span class="float-chip c3"><i class="bi bi-droplet"></i></span>
+      <span class="float-chip c4"><i class="bi bi-pc-display"></i></span>
+      <div class="demo-card" id="heroDemo">
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <span class="demo-ico"><i class="bi bi-lightbulb"></i></span>
+          <div class="flex-grow-1"><strong class="d-block">Ceiling light not working</strong><small class="text-muted">Block B · Room 204</small></div>
+          <span class="status-pill st-submitted" id="demoPill">Submitted</span>
+        </div>
+        <ol class="tracker" style="--steps:5; --cur:0;">
+          <li class="current"><span class="dot"><i class="bi bi-send"></i></span><span class="lbl">Submitted</span></li>
+          <li><span class="dot"><i class="bi bi-search"></i></span><span class="lbl">Review</span></li>
+          <li><span class="dot"><i class="bi bi-person-check"></i></span><span class="lbl">Assigned</span></li>
+          <li><span class="dot"><i class="bi bi-wrench-adjustable"></i></span><span class="lbl">Working</span></li>
+          <li><span class="dot"><i class="bi bi-check2-circle"></i></span><span class="lbl">Fixed</span></li>
+        </ol>
+        <p class="demo-note" id="demoNote">Your complaint is in. The admin will review it shortly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-head reveal"><h2>Whatever's broken, there's a category for it</h2><p>Pick the closest match and the right people see it first.</p></div>
+    <div class="row g-3">
+      {% for cat in CATEGORIES %}
+      <div class="col-6 col-md-4 col-lg-3 reveal">
+        <div class="cat-tile">
+          <span class="cat-ico t{{ loop.index }}"><i class="bi {{ CATEGORY_ICONS[cat] }}"></i></span>
+          <span>{{ cat }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="how">
+  <div class="container">
+    <div class="section-head reveal"><h2>From complaint to fixed in three steps</h2></div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal"><div class="step-card"><span class="step-n">1</span><h3>Report</h3><p>Choose a category, describe the problem, tell us where it is and attach a photo.</p></div></div>
+      <div class="col-md-4 reveal"><div class="step-card"><span class="step-n">2</span><h3>Assign</h3><p>The admin reviews it and hands it to the right maintenance staff member.</p></div></div>
+      <div class="col-md-4 reveal"><div class="step-card"><span class="step-n">3</span><h3>Resolve</h3><p>Staff update the work status and add remarks. You see every change as it happens.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4 reveal"><div class="role-card"><i class="bi bi-mortarboard"></i><h3>Students</h3><p>Report issues, follow progress and keep a complete complaint history.</p><a href="{{ url_for('login', role='student') }}">Student login</a></div></div>
+      <div class="col-md-4 reveal"><div class="role-card"><i class="bi bi-shield-check"></i><h3>Admins</h3><p>Review complaints, assign staff, manage accounts and watch reports.</p><a href="{{ url_for('login', role='admin') }}">Admin login</a></div></div>
+      <div class="col-md-4 reveal"><div class="role-card"><i class="bi bi-tools"></i><h3>Maintenance staff</h3><p>See your assigned jobs, update progress and close them with remarks.</p><a href="{{ url_for('login', role='staff') }}">Staff login</a></div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

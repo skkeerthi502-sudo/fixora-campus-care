@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_macros.html" import complaint_table with context %}
+{% block title %}Assigned complaints – Fixora{% endblock %}
+{% block content %}
+<div class="page-head reveal"><div><h1>Assigned complaints</h1><p>Open a job to update its work status.</p></div></div>
+<div class="filter-pills reveal">
+  <a class="{{ 'active' if not active }}" href="{{ url_for('staff_complaints') }}">All</a>
+  {% for s in ['Assigned','In Progress','Resolved'] %}<a class="{{ 'active' if active == s }}" href="{{ url_for('staff_complaints', status=s) }}">{{ s }}</a>{% endfor %}
+</div>
+<div class="f-card reveal">{{ complaint_table(complaints, 'staff_update', show_student=True) }}</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% from "_macros.html" import status_badge, tracker with context %}
+<div class="f-card mb-4 reveal">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
+    <div>
+      <div class="text-muted small">Complaint #{{ c.id }}</div>
+      <h2 class="h4 mb-2">{{ c.title }}</h2>
+      <div class="meta-row">
+        <span><i class="bi {{ CATEGORY_ICONS.get(c.category, 'bi-tools') }}"></i> {{ c.category }}</span>
+        <span><i class="bi bi-geo-alt"></i> {{ c.location }}</span>
+        <span><i class="bi bi-calendar3"></i> {{ c.created_at|dt }}</span>
+      </div>
+    </div>
+    {{ status_badge(c.status) }}
+  </div>
+  {{ tracker(c.status) }}
+</div>
+
+<div class="f-card mb-4 reveal">
+  <h3 class="card-h">Problem description</h3>
+  <p style="white-space: pre-line;">{{ c.description }}</p>
+  {% if c.image %}
+  <a href="{{ url_for('static', filename='uploads/' ~ c.image) }}" target="_blank" rel="noopener">
+    <img class="complaint-img" src="{{ url_for('static', filename='uploads/' ~ c.image) }}" alt="Photo of the reported problem">
+  </a>
+  {% endif %}
+</div>
+
+{% if c.staff_name or c.admin_remarks or c.resolution_remarks %}
+<div class="f-card mb-4 reveal">
+  <h3 class="card-h">Updates from the maintenance team</h3>
+  {% if c.staff_name %}<p class="mb-2"><i class="bi bi-person-gear text-azure"></i> <strong>Assigned to:</strong> {{ c.staff_name }}</p>{% endif %}
+  {% if c.admin_remarks %}<div class="remark"><strong>Admin note</strong><p class="mb-0">{{ c.admin_remarks }}</p></div>{% endif %}
+  {% if c.resolution_remarks %}<div class="remark ok"><strong>Resolution remarks</strong><p class="mb-0">{{ c.resolution_remarks }}</p></div>{% endif %}
+</div>
+{% endif %}
+
+<div class="f-card reveal">
+  <h3 class="card-h">Status history</h3>
+  <ul class="timeline">
+    {% for h in history %}
+    <li>
+      <span class="tl-dot st-{{ h.status|slug }}"></span>
+      <div>
+        <div class="d-flex flex-wrap gap-2 align-items-center">{{ status_badge(h.status) }}<span class="small text-muted">{{ h.changed_at|dt }}</span></div>
+        <p class="mb-0 mt-1">{{ h.remarks }}</p>
+        <div class="small text-muted">by {{ h.changed_by_name }} ({{ h.changed_by_role }})</div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>

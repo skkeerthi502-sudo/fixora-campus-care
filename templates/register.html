@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Create account – Fixora{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="container">
+    <div class="auth-card">
+      <div class="auth-side">
+        <span class="float-chip c2"><i class="bi bi-wifi"></i></span>
+        <span class="float-chip c4"><i class="bi bi-pc-display"></i></span>
+        <h2>Spot a problem? Say so.</h2>
+        <p>Create your student account to report campus issues and follow them until they're fixed.</p>
+      </div>
+      <div class="auth-form">
+        <h1 class="h3 mb-1">Create your student account</h1>
+        <p class="text-muted mb-4">It takes less than a minute.</p>
+        <form method="post" novalidate>
+          <div class="row g-3">
+            <div class="col-12"><label class="form-label" for="name">Full name</label>
+              <input class="form-control" id="name" name="name" value="{{ form.get('name','') }}" required></div>
+            <div class="col-md-6"><label class="form-label" for="email">College email</label>
+              <input type="email" class="form-control" id="email" name="email" value="{{ form.get('email','') }}" required></div>
+            <div class="col-md-6"><label class="form-label" for="roll_no">Roll number</label>
+              <input class="form-control" id="roll_no" name="roll_no" value="{{ form.get('roll_no','') }}" required></div>
+            <div class="col-md-6"><label class="form-label" for="department">Department</label>
+              <input class="form-control" id="department" name="department" value="{{ form.get('department','') }}" placeholder="e.g. Computer Science" required></div>
+            <div class="col-md-6"><label class="form-label" for="phone">Phone (10 digits)</label>
+              <input class="form-control" id="phone" name="phone" inputmode="numeric" maxlength="10" value="{{ form.get('phone','') }}" required></div>
+            <div class="col-md-6"><label class="form-label" for="password">Password</label>
+              <input type="password" class="form-control" id="password" name="password" minlength="6" required></div>
+            <div class="col-md-6"><label class="form-label" for="confirm_password">Confirm password</label>
+              <input type="password" class="form-control" id="confirm_password" name="confirm_password" minlength="6" required></div>
+          </div>
+          <button class="btn btn-fixora btn-lg w-100 mt-4" type="submit">Create account</button>
+        </form>
+        <p class="text-center text-muted mt-4 mb-0">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

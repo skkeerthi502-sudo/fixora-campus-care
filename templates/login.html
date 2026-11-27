@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Log in – Fixora{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="container">
+    <div class="auth-card">
+      <div class="auth-side">
+        <span class="float-chip c1"><i class="bi bi-lightbulb"></i></span>
+        <span class="float-chip c3"><i class="bi bi-droplet"></i></span>
+        <h2>Good to see you again</h2>
+        <p>Pick up where you left off. Your complaints and their latest status are waiting.</p>
+      </div>
+      <div class="auth-form">
+        <h1 class="h3 mb-1" id="loginTitle">{{ role|capitalize }} login</h1>
+        <p class="text-muted mb-4">Choose your role, then enter your details.</p>
+        <form method="post" action="{{ url_for('login') }}" novalidate>
+          <div class="role-switch mb-4" role="radiogroup" aria-label="Login as">
+            {% for r, label, icon in [('student','Student','bi-mortarboard'),('admin','Admin','bi-shield-check'),('staff','Staff','bi-tools')] %}
+            <label>
+              <input type="radio" name="role" value="{{ r }}" {{ 'checked' if role == r }}>
+              <span><i class="bi {{ icon }}"></i>{{ label }}</span>
+            </label>
+            {% endfor %}
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="email">Email</label>
+            <input type="email" class="form-control form-control-lg" id="email" name="email" value="{{ email }}" placeholder="you@college.edu" required autofocus>
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-group">
+              <input type="password" class="form-control form-control-lg" id="password" name="password" required>
+              <button class="btn btn-soft" type="button" data-toggle-password="password" aria-label="Show password"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <button class="btn btn-fixora btn-lg w-100" type="submit">Log in</button>
+        </form>
+        <p class="text-center text-muted mt-4 mb-0" id="registerHint" {% if role != 'student' %}hidden{% endif %}>
+          New student? <a href="{{ url_for('register') }}">Create an account</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Submit complaint – Fixora{% endblock %}
+{% block content %}
+<div class="page-head reveal"><div><h1>Report a problem</h1><p>The more detail you add, the faster the team can fix it.</p></div></div>
+
+<form method="post" enctype="multipart/form-data" class="row g-4" novalidate>
+  <div class="col-lg-8">
+    <div class="f-card mb-4 reveal">
+      <h2 class="card-h">What kind of problem is it?</h2>
+      <div class="cat-picker">
+        {% for cat in CATEGORIES %}
+        <label>
+          <input type="radio" name="category" value="{{ cat }}" {{ 'checked' if form.get('category') == cat }} required>
+          <span><i class="bi {{ CATEGORY_ICONS[cat] }}"></i>{{ cat }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="f-card reveal">
+      <h2 class="card-h">Details</h2>
+      <div class="mb-3">
+        <label class="form-label" for="title">Short title</label>
+        <input class="form-control" id="title" name="title" maxlength="150" value="{{ form.get('title','') }}" placeholder="e.g. Ceiling fan not working" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="location">Where is it?</label>
+        <input class="form-control" id="location" name="location" maxlength="150" value="{{ form.get('location','') }}" placeholder="e.g. Block B, Room 204" required>
+      </div>
+      <div>
+        <label class="form-label" for="description">Describe the problem</label>
+        <textarea class="form-control" id="description" name="description" rows="5" placeholder="What's wrong, since when, and how does it affect classes?" required>{{ form.get('description','') }}</textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="f-card reveal position-sticky" style="top: 1.5rem;">
+      <h2 class="card-h">Add a photo</h2>
+      <label class="drop-zone" id="dropZone">
+        <input type="file" name="image" id="imageInput" accept="image/png,image/jpeg,image/gif,image/webp">
+        <div class="drop-empty"><i class="bi bi-cloud-arrow-up"></i><strong>Choose or drop an image</strong><small>PNG, JPG, GIF or WEBP · max 5 MB</small></div>
+        <img id="imagePreview" alt="Selected image preview" hidden>
+      </label>
+      <button class="btn btn-fixora btn-lg w-100 mt-4" type="submit">Submit complaint</button>
+    </div>
+  </div>
+</form>
+{% endblock %}

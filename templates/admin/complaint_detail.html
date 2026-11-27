@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Manage complaint #{{ c.id }} – Fixora{% endblock %}
+{% block content %}
+<a href="{{ url_for('admin_complaints') }}" class="back-link"><i class="bi bi-arrow-left"></i> All complaints</a>
+<div class="row g-4">
+  <div class="col-lg-8">{% include "_complaint_info.html" %}</div>
+  <div class="col-lg-4">
+    <div class="f-card mb-4 reveal">
+      <h3 class="card-h">Reported by</h3>
+      <p class="mb-1 fw-bold">{{ c.student_name }}</p>
+      <p class="mb-1 small text-muted">{{ c.roll_no }} · {{ c.department }}</p>
+      <p class="mb-0 small"><i class="bi bi-envelope"></i> {{ c.student_email }}</p>
+    </div>
+    <form method="post" class="f-card reveal position-sticky" style="top:1.5rem;">
+      <h3 class="card-h">Update complaint</h3>
+      <div class="mb-3">
+        <label class="form-label" for="status">Status</label>
+        <select class="form-select" id="status" name="status">
+          {% for s in STATUSES %}<option value="{{ s }}" {{ 'selected' if s == c.status }}>{{ s }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="staff_id">Maintenance staff</label>
+        <select class="form-select" id="staff_id" name="staff_id">
+          <option value="">{{ 'Keep current' if c.assigned_staff_id else 'Not assigned' }}</option>
+          {% for s in staff_list %}<option value="{{ s.id }}" {{ 'selected' if s.id == c.assigned_staff_id }}>{{ s.name }} · {{ s.specialization }}</option>{% endfor %}
+        </select>
+        <div class="form-text">Required for Assigned and In Progress.</div>
+      </div>
+      <div class="mb-4">
+        <label class="form-label" for="remarks">Remarks</label>
+        <textarea class="form-control" id="remarks" name="remarks" rows="3" placeholder="Visible to the student. Required when rejecting."></textarea>
+      </div>
+      <button class="btn btn-fixora w-100" type="submit">Save update</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

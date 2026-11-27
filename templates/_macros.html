@@ -1,0 +1,47 @@
+{% macro status_badge(s) %}<span class="status-pill st-{{ s|slug }}">{{ s }}</span>{% endmacro %}
+
+{% macro tracker(status) %}
+{% set rejected = status == 'Rejected' %}
+{% set steps = ['Submitted','Under Review','Rejected'] if rejected else ['Submitted','Under Review','Assigned','In Progress','Resolved'] %}
+{% set icons = {'Submitted':'bi-send','Under Review':'bi-search','Assigned':'bi-person-check','In Progress':'bi-wrench-adjustable','Resolved':'bi-check2-circle','Rejected':'bi-x-lg'} %}
+{% set cur = steps.index(status) %}
+<ol class="tracker {{ 'is-rejected' if rejected }}" style="--steps: {{ steps|length }}; --cur: {{ cur }};">
+  {% for s in steps %}
+  <li class="{{ 'done' if (loop.index0 < cur or status == 'Resolved') else ('current' if loop.index0 == cur else '') }}">
+    <span class="dot"><i class="bi {{ icons[s] }}"></i></span><span class="lbl">{{ s }}</span>
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}
+
+{% macro complaint_table(rows, endpoint, show_student=False, show_staff=False) %}
+{% if rows %}
+<div class="table-responsive">
+  <table class="table f-table align-middle mb-0">
+    <thead><tr>
+      <th>ID</th><th>Complaint</th>{% if show_student %}<th>Student</th>{% endif %}<th>Category</th><th>Status</th>{% if show_staff %}<th>Staff</th>{% endif %}<th>Reported</th><th></th>
+    </tr></thead>
+    <tbody>
+    {% for c in rows %}
+      <tr>
+        <td class="text-muted">#{{ c['id'] }}</td>
+        <td><a class="row-title" href="{{ url_for(endpoint, cid=c['id']) }}">{{ c['title'] }}</a>
+            <div class="small text-muted"><i class="bi bi-geo-alt"></i> {{ c['location'] }}</div></td>
+        {% if show_student %}<td>{{ c['student_name'] }}<div class="small text-muted">{{ c['roll_no'] }}</div></td>{% endif %}
+        <td><span class="cat-chip"><i class="bi {{ CATEGORY_ICONS.get(c['category'], 'bi-tools') }}"></i>{{ c['category'] }}</span></td>
+        <td>{{ status_badge(c['status']) }}</td>
+        {% if show_staff %}<td>{{ c['staff_name'] or '—' }}</td>{% endif %}
+        <td class="text-muted small text-nowrap">{{ c['created_at']|dt }}</td>
+        <td class="text-end"><a class="btn btn-sm btn-soft" href="{{ url_for(endpoint, cid=c['id']) }}">Open</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty-state">
+  <i class="bi bi-inbox"></i>
+  <p class="mb-0">No complaints to show here yet.</p>
+</div>
+{% endif %}
+{% endmacro %}

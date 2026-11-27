@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+*.py[cod]
+
+.env
+.env.*
+!.env.example
+
+static/uploads/*
+!static/uploads/.gitkeep
+
+.idea/
+.vscode/config_backup.py
+config_backup.py
+.vscode/

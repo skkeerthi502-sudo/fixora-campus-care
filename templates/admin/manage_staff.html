@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Maintenance staff – Fixora{% endblock %}
+{% block content %}
+<div class="page-head reveal"><div><h1>Maintenance staff</h1><p>Add technicians and see who is handling what.</p></div></div>
+<div class="row g-4">
+  <div class="col-xl-4">
+    <form method="post" class="f-card reveal">
+      <h2 class="card-h">Add staff member</h2>
+      <input type="hidden" name="action" value="add">
+      <div class="mb-3"><label class="form-label" for="s_name">Full name</label><input class="form-control" id="s_name" name="name" required></div>
+      <div class="mb-3"><label class="form-label" for="s_email">Email</label><input type="email" class="form-control" id="s_email" name="email" required></div>
+      <div class="mb-3"><label class="form-label" for="s_phone">Phone</label><input class="form-control" id="s_phone" name="phone" required></div>
+      <div class="mb-3"><label class="form-label" for="s_spec">Specialization</label>
+        <select class="form-select" id="s_spec" name="specialization" required>
+          <option value="" disabled selected>Choose one</option>
+          {% for cat in CATEGORIES %}<option value="{{ cat.replace(' Issues','') }}">{{ cat.replace(' Issues','') }}</option>{% endfor %}
+        </select></div>
+      <div class="mb-4"><label class="form-label" for="s_pass">Login password</label><input type="password" class="form-control" id="s_pass" name="password" minlength="6" required></div>
+      <button class="btn btn-fixora w-100" type="submit">Add staff member</button>
+    </form>
+  </div>
+  <div class="col-xl-8">
+    <div class="f-card reveal">
+      <h2 class="card-h">Team ({{ staff|length }})</h2>
+      {% if staff %}
+      <div class="table-responsive">
+        <table class="table f-table align-middle mb-0">
+          <thead><tr><th>Name</th><th>Specialization</th><th>Active jobs</th><th>Resolved</th><th>Account</th><th></th></tr></thead>
+          <tbody>
+          {% for s in staff %}
+            <tr>
+              <td><strong>{{ s.name }}</strong><div class="small text-muted">{{ s.email }} · {{ s.phone }}</div></td>
+              <td>{{ s.specialization }}</td>
+              <td>{{ s.active_jobs or 0 }}</td>
+              <td>{{ s.resolved or 0 }}</td>
+              <td><span class="status-pill {{ 'st-resolved' if s.is_active else 'st-rejected' }}">{{ 'Active' if s.is_active else 'Deactivated' }}</span></td>
+              <td class="text-end text-nowrap">
+                <form method="post" class="d-inline"><input type="hidden" name="action" value="toggle"><input type="hidden" name="staff_id" value="{{ s.id }}">
+                  <button class="btn btn-sm btn-soft" type="submit">{{ 'Deactivate' if s.is_active else 'Activate' }}</button></form>
+                <form method="post" class="d-inline" data-confirm="Remove {{ s.name }}? Their complaints will become unassigned."><input type="hidden" name="action" value="delete"><input type="hidden" name="staff_id" value="{{ s.id }}">
+                  <button class="btn btn-sm btn-danger-soft" type="submit" aria-label="Delete staff"><i class="bi bi-trash3"></i></button></form>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state"><i class="bi bi-person-plus"></i><p class="mb-0">No staff yet. Add your first technician to start assigning complaints.</p></div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

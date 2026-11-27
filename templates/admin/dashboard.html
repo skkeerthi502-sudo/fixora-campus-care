@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import complaint_table with context %}
+{% block title %}Admin dashboard – Fixora{% endblock %}
+{% block content %}
+<div class="page-head reveal"><div><h1>Admin dashboard</h1><p>A live look at campus maintenance.</p></div>
+  <a href="{{ url_for('admin_complaints', status='Submitted') }}" class="btn btn-fixora">Review new complaints</a></div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3 reveal"><div class="stat-card"><span class="stat-ico azure"><i class="bi bi-inboxes"></i></span><div><div class="stat-n" data-count="{{ stats.total }}">0</div><div class="stat-l">All complaints</div></div></div></div>
+  <div class="col-6 col-xl-3 reveal"><div class="stat-card"><span class="stat-ico violet"><i class="bi bi-bell"></i></span><div><div class="stat-n" data-count="{{ stats.new }}">0</div><div class="stat-l">Waiting for review</div></div></div></div>
+  <div class="col-6 col-xl-3 reveal"><div class="stat-card"><span class="stat-ico sun"><i class="bi bi-wrench-adjustable"></i></span><div><div class="stat-n" data-count="{{ stats.active }}">0</div><div class="stat-l">Being worked on</div></div></div></div>
+  <div class="col-6 col-xl-3 reveal"><div class="stat-card"><span class="stat-ico mint"><i class="bi bi-check2-circle"></i></span><div><div class="stat-n" data-count="{{ stats.resolved }}">0</div><div class="stat-l">Resolved</div></div></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-xl-8 reveal">
+    <div class="f-card h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="card-h mb-0">Latest complaints</h2><a href="{{ url_for('admin_complaints') }}" class="btn btn-sm btn-soft">View all</a></div>
+      {{ complaint_table(recent, 'admin_complaint', show_student=True) }}
+    </div>
+  </div>
+  <div class="col-xl-4 reveal">
+    <div class="f-card mb-4">
+      <h2 class="card-h">By status</h2>
+      {% for s in STATUSES %}
+        {% set n = by.get(s, 0) %}
+        <div class="bar-row"><span>{{ s }}</span><div class="bar"><i class="st-{{ s|slug }}" style="--w: {{ (n * 100 / stats.total)|round if stats.total else 0 }}%"></i></div><strong>{{ n }}</strong></div>
+      {% endfor %}
+    </div>
+    <div class="f-card">
+      <h2 class="card-h">People</h2>
+      <p class="d-flex justify-content-between mb-2"><span><i class="bi bi-mortarboard text-azure"></i> Students</span><strong>{{ stats.students }}</strong></p>
+      <p class="d-flex justify-content-between mb-0"><span><i class="bi bi-tools text-azure"></i> Active staff</span><strong>{{ stats.staff }}</strong></p>
+    </div>
+  </div>
+</div>
+{% endblock %}
